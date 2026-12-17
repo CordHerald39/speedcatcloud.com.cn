@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>联机游戏跳 ping：按改动成本排序的十项自查 - 闪电猫技术笔记</title>
+<meta name="description" content="游戏跳 ping、进房间失败、语音断续，八成的锅不在加速器线路本身。这份清单按改动成本从低到高排了十项，前四项五分钟内能做完，附一套三窗口对照法用来判断到底是谁的问题。">
+<meta name="keywords" content="游戏加速,跳 ping,UDP,丢包,联机">
+<meta name="author" content="闪电猫 SpeedCat 线路运维组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://speedcatcloud.com.cn/articles/game-ping-checklist/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电猫 SpeedCat">
+<meta property="og:title" content="联机游戏跳 ping：按改动成本排序的十项自查 - 闪电猫技术笔记">
+<meta property="og:description" content="游戏跳 ping、进房间失败、语音断续，八成的锅不在加速器线路本身。这份清单按改动成本从低到高排了十项，前四项五分钟内能做完，附一套三窗口对照法用来判断到底是谁的问题。">
+<meta property="og:url" content="https://speedcatcloud.com.cn/articles/game-ping-checklist/">
+<meta property="og:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="联机游戏跳 ping：按改动成本排序的十项自查 - 闪电猫技术笔记">
+<meta name="twitter:description" content="游戏跳 ping、进房间失败、语音断续，八成的锅不在加速器线路本身。这份清单按改动成本从低到高排了十项，前四项五分钟内能做完，附一套三窗口对照法用来判断到底是谁的问题。">
+<meta name="twitter:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="preload" as="style" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "闪电猫 SpeedCat", "alternateName": "SpeedCat", "url": "https://speedcatcloud.com.cn/", "logo": "https://speedcatcloud.com.cn/assets/icon-512.png", "email": "support@speedcatcloud.com.cn", "telephone": "400-8862-473", "foundingDate": "2019-04", "address": {"@type": "PostalAddress", "addressLocality": "杭州市", "addressRegion": "浙江省", "addressCountry": "CN"}, "contactPoint": {"@type": "ContactPoint", "telephone": "400-8862-473", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://speedcatcloud.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "技术笔记",
+      "item": "https://speedcatcloud.com.cn/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "联机游戏跳 ping：按改动成本排序的十项自查",
+      "item": "https://speedcatcloud.com.cn/articles/game-ping-checklist/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "联机游戏跳 ping：按改动成本排序的十项自查", "description": "游戏跳 ping、进房间失败、语音断续，八成的锅不在加速器线路本身。这份清单按改动成本从低到高排了十项，前四项五分钟内能做完，附一套三窗口对照法用来判断到底是谁的问题。", "datePublished": "2026-11-05", "dateModified": "2026-11-09", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://speedcatcloud.com.cn/articles/game-ping-checklist/"}, "image": "https://speedcatcloud.com.cn/assets/og-cover.png", "author": {"@type": "Organization", "name": "闪电猫 线路运维组", "url": "https://speedcatcloud.com.cn/about/"}, "publisher": {"@type": "Organization", "name": "闪电猫 SpeedCat", "logo": {"@type": "ImageObject", "url": "https://speedcatcloud.com.cn/assets/icon-512.png"}}, "articleSection": "游戏加速", "keywords": "游戏加速,跳 ping,UDP,丢包,联机", "wordCount": 1800}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="alertbar" role="complementary" aria-label="站点公告">
+  <span class="tag-ad">广告</span>
+  <p>注册即送 <strong>7 天全线路体验 + 5 GB 流量</strong>，Windows、安卓、iOS、Mac 与软路由共用同一份订阅</p>
+  <a class="ab-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+  <button class="ab-x" type="button" aria-label="关闭公告">×</button>
+</div>
+<header class="masthead">
+<nav class="shell bar" aria-label="主导航">
+  <a class="brand" href="../../">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><path d="M21 18 L16 8 L27 14 Z" fill="#ffd54a"/><path d="M43 18 L48 8 L37 14 Z" fill="#ffd54a"/><path d="M18 22 C18 17 23 14 32 14 C41 14 46 17 46 22 C46 27 40 29 32 29 C24 29 18 27 18 22 Z" fill="#ffd54a"/><circle cx="26" cy="21.5" r="1.9" fill="#0b1220"/><circle cx="38" cy="21.5" r="1.9" fill="#0b1220"/><path d="M30 25.4 h4 l-2 2.2 z" fill="#0b1220"/><path d="M35.5 32 L22 44 L30 44 L25.5 57 L43 41 L34 41 L38.5 32 Z" fill="#12b8a6"/></svg>
+    <span class="nm">闪电猫<em>SPEEDCAT · 中转加速</em></span>
+  </a>
+  <div class="menu" id="siteMenu"><a href="../../">首页</a><a href="../../download/">客户端下载</a><a href="../../pricing/">套餐与计费</a><a href="../../features/">线路与节点</a><a href="../../guide/">配置教程</a><a href="../../articles/" aria-current="page">技术笔记</a><a href="../../status/">线路监测</a><a href="../../faq/">常见问题</a><a href="../../about/">关于</a></div>
+  <a class="buy" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+  <button class="hamb" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="siteMenu"><i></i><i></i><i></i></button>
+</nav>
+</header>
+<main id="main"><div class="shell">
+<nav class="trail" aria-label="面包屑" style="padding-top:14px"><a href="../../">首页</a><em>/</em><a href="../">技术笔记</a><em>/</em><span>游戏加速</span></nav>
+<div class="article-grid">
+<article class="article">
+  <h1>联机游戏跳 ping：按改动成本排序的十项自查</h1>
+  <div class="meta"><span>2026-11-05</span><span>更新于 2026-11-09</span><span>约 9 分钟读完</span><span>线路运维组</span></div>
+  <div class="article-body">
+  <p style="color:var(--text-2);font-size:16.8px">我们统计了近半年的游戏类工单，真正由线路导致的不到两成。剩下的都能用下面这十条筛出来。</p>
+  
+<h2 id="s1">先看结论</h2>
+<p>游戏对延迟的敏感点是<b>抖动</b>而不是绝对值。40 ms 稳如老狗的线路，体验好过平均 30 ms 但每隔几秒跳到 200 ms 的线路。所以自查的目标不是「变小」，而是「变稳」。</p>
+
+<h2 id="s2">十分钟内能做完的四项</h2>
+<ol class="steps">
+  <li><b>关掉后台同步</b><p>云盘、网盘、系统更新、Steam 下载预约，这几样在晚高峰抢带宽的效果比你想的强。任务管理器看网络列，超过 1 MB/s 的先停掉。</p></li>
+  <li><b>把 Wi-Fi 换成网线</b><p>2.4 GHz 频段在楼道里被邻居的路由器轮番干扰，丢包率经常到 3–8%。一根网线能把这一项直接归零。</p></li>
+  <li><b>换一条游戏专线</b><p>我们的「游戏专线」组走 IPLC 直连，和通用组不是同一批出口。切过去后跑一局看是不是还跳。</p></li>
+  <li><b>把协议强制到 Hysteria2</b><p>UDP 密集的联机对丢包容忍度低，QUIC 的恢复能力在这里最有价值。如果当前是 TCP 系协议，换一下就知道有没有效。</p></li>
+</ol>
+
+<h2 id="s3">需要一点耐心的三项</h2>
+<ol start="5">
+  <li><b>确认游戏真的走了代理</b><p>很多游戏启动器与游戏本体走的域名不同，规则只匹配了启动器。用「全局模式」跑一局做对照，如果全局下正常、规则下跳，就是漏判。</p></li>
+  <li><b>看路由器 NAT 表</b><p>联机游戏需要入向连接。开启了「全锥形 NAT」之后，进房间成功率会明显上升；对称 NAT 在 P2P 匹配里很容易被踢。</p></li>
+  <li><b>关掉 IPv6 试一局</b><p>IPv6 优先的情况下，如果代理链路对 IPv6 支持不完整，就会出现「进得去但一直转」。关闭 IPv6 后重试是最快的验证方法。</p></li>
+</ol>
+
+<h2 id="s4">最后三项：多半要动硬件</h2>
+<ol start="8">
+  <li><b>光猫与路由器之间别串接太多设备</b><p>光猫拨号 → 路由器 → 交换机 → 电脑，中间任何一级的包处理能力不足都会引入抖动。把 PC 直接接在路由器 LAN 口上测一次。</p></li>
+  <li><b>检查路由器的 QoS</b><p>多数家用路由的 QoS 会把小包排队到最后，游戏包恰恰是小包。关掉它，或者只保留「游戏优先」这一项。</p></li>
+  <li><b>换服务端节点</b><p>如果以上都排除，换一条落地。同一游戏对不同地区的匹配服务器响应差异很大，有时候挪一条线路就是根治。</p></li>
+</ol>
+
+<h2 id="s5">三窗口对照法</h2>
+<p>判断到底是谁的问题，最有效的方法是同时开三个窗口：</p>
+<ul>
+  <li>窗口一：<code>ping -t 落地地址</code>，看链路本身稳不稳；</li>
+  <li>窗口二：<code>ping -t 游戏服务器域名</code>，看目标服务器；</li>
+  <li>窗口三：游戏内的网络统计面板。</li>
+</ul>
+<p>如果窗口一跳、窗口二也跳，问题在链路；窗口一稳、窗口二跳，问题在目标服务器或它的上游；窗口一窗口二都稳、游戏里跳，那基本是本地 CPU 或显卡掉帧导致的「假跳 ping」。</p>
+<div class="quote"><p>最后这一条我们见得太多了：游戏内显示的 ping 有一部分是渲染帧时间换算出来的，显卡扛不住时帧时间抖，ping 就跟着抖。先看帧率，再看网络。</p></div>
+
+  <div class="chips"><a href="../../articles/">#游戏加速</a><span>#闪电猫</span><span>#实测记录</span></div>
+  <div class="prevnext">
+    <a href="../streaming-bitrate-budget/">← 流媒体码率与流量预算</a>
+    <a href="../subscription-failure-log/">订阅拉取失败的那 12 分钟 →</a>
+  </div>
+  </div>
+</article>
+<div class="rail">
+<aside class="rail-ad" aria-label="广告位">
+  <span class="tag-ad">广告</span>
+  <h3>同类服务横向对照</h3>
+  <p>把四家主流中转服务按入口数、UDP 支持、客户端数量、退款窗口摆在一张表里，自己判断。</p>
+  <ul>
+    <li><span>独立入口</span><b>4 个</b></li>
+    <li><span>中转线路</span><b>26 条</b></li>
+    <li><span>UDP 完整转发</span><b>支持</b></li>
+    <li><span>注册体验</span><b>7 天</b></li>
+  </ul>
+  <a class="go-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">加速器下载</a>
+</aside>
+<aside class="rail-box"><h3>相关阅读</h3><ul>
+<li><a href="../clash-subscription-structure/">Clash 订阅结构解剖</a></li>
+<li><a href="../openwrt-proxy-mtu/">软路由的 MTU 与 DNS 坑</a></li>
+<li><a href="../../status/">线路监测</a></li>
+<li><a href="../../guide/">配置教程</a></li>
+</ul></aside>
+</div>
+</div></div>
+<section class="endcta"><div class="shell">
+<h2>想看这些数据的实时版本？</h2>
+<p>监测页每小时更新 12 条主力线路的中位数、P95 与丢包率，保留 30 天。</p>
+<a class="btn btn-solid" href="../../status/">打开监测页</a>
+<a class="btn btn-line" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+</div></section>
+</main>
+<footer class="colophon">
+<div class="shell cols">
+  <div>
+    <p class="brandline">闪电猫 SPEEDCAT <em>speedcatcloud.com.cn</em></p>
+    <p>入口机放在上海电信与广州联通，出海方向从香港葵涌经中转站兜到东京品川与圣何塞。客户端每三分钟探一次丢包，超过阈值自己换路，PC、手机、平板、软路由共用一份订阅。</p>
+    <p class="meta">客服电话：400-8862-473（每日 09:00–23:00 人工）<br>客服邮箱：<a href="mailto:support@speedcatcloud.com.cn">support@speedcatcloud.com.cn</a><br>巡检时间：每日 04:00 / 15:30 两轮</p>
+  </div>
+  <div><h4>产品</h4><ul>
+    <li><a href="../../download/">客户端下载</a></li>
+    <li><a href="../../pricing/">套餐与计费</a></li>
+    <li><a href="../../features/">线路与节点</a></li>
+    <li><a href="../../status/">线路监测</a></li>
+  </ul></div>
+  <div><h4>帮助</h4><ul>
+    <li><a href="../../guide/">配置教程</a></li>
+    <li><a href="../../guide/first-run/">首次连接</a></li>
+    <li><a href="../../faq/">常见问题</a></li>
+    <li><a href="../../contact/">联系我们</a></li>
+  </ul></div>
+  <div><h4>关于</h4><ul>
+    <li><a href="../../about/">关于闪电猫</a></li>
+    <li><a href="../../articles/">技术笔记</a></li>
+    <li><a href="../../legal/terms/">服务条款</a></li>
+    <li><a href="../../legal/privacy/">隐私说明</a></li>
+  </ul></div>
+</div>
+<div class="shell base">
+  <p>© 2026 杭州闪电猫网络技术服务有限公司 · speedcatcloud.com.cn</p>
+  <p><a href="../../legal/terms/">服务条款</a> · <a href="../../legal/privacy/">隐私说明</a> · <a href="../../sitemap.xml">网站地图</a></p>
+</div>
+</footer>
+<button class="gotop" type="button" aria-label="回到顶部">↑</button>
+<div class="adpop" id="adPopup" role="dialog" aria-modal="false" aria-labelledby="popup-title" aria-hidden="true">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../../assets/ad-popup.png" alt="Clash 机场推荐广告" decoding="async" referrerpolicy="no-referrer" data-fallback="../../assets/ad-popup.png" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

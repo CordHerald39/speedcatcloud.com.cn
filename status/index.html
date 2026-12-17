@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>线路监测 - 闪电猫 SpeedCat 每小时实测数据与故障记录</title>
+<meta name="description" content="闪电猫 SpeedCat 线路监测页：26 条中转线路每小时探测的延迟中位数与 P95、丢包率、近 30 天故障记录与处理时长，附探测方法说明与原始记录查询方式。">
+<meta name="keywords" content="线路监测,节点测速,丢包率,可用率,机场监控">
+<meta name="author" content="闪电猫 SpeedCat 线路运维组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://speedcatcloud.com.cn/status/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="闪电猫 SpeedCat">
+<meta property="og:title" content="线路监测 - 闪电猫 SpeedCat 每小时实测数据与故障记录">
+<meta property="og:description" content="闪电猫 SpeedCat 线路监测页：26 条中转线路每小时探测的延迟中位数与 P95、丢包率、近 30 天故障记录与处理时长，附探测方法说明与原始记录查询方式。">
+<meta property="og:url" content="https://speedcatcloud.com.cn/status/">
+<meta property="og:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="线路监测 - 闪电猫 SpeedCat 每小时实测数据与故障记录">
+<meta name="twitter:description" content="闪电猫 SpeedCat 线路监测页：26 条中转线路每小时探测的延迟中位数与 P95、丢包率、近 30 天故障记录与处理时长，附探测方法说明与原始记录查询方式。">
+<meta name="twitter:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="preload" as="style" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "闪电猫 SpeedCat", "alternateName": "SpeedCat", "url": "https://speedcatcloud.com.cn/", "logo": "https://speedcatcloud.com.cn/assets/icon-512.png", "email": "support@speedcatcloud.com.cn", "telephone": "400-8862-473", "foundingDate": "2019-04", "address": {"@type": "PostalAddress", "addressLocality": "杭州市", "addressRegion": "浙江省", "addressCountry": "CN"}, "contactPoint": {"@type": "ContactPoint", "telephone": "400-8862-473", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://speedcatcloud.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "线路监测",
+      "item": "https://speedcatcloud.com.cn/status/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="alertbar" role="complementary" aria-label="站点公告">
+  <span class="tag-ad">广告</span>
+  <p>注册即送 <strong>7 天全线路体验 + 5 GB 流量</strong>，Windows、安卓、iOS、Mac 与软路由共用同一份订阅</p>
+  <a class="ab-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+  <button class="ab-x" type="button" aria-label="关闭公告">×</button>
+</div>
+<header class="masthead">
+<nav class="shell bar" aria-label="主导航">
+  <a class="brand" href="../">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><path d="M21 18 L16 8 L27 14 Z" fill="#ffd54a"/><path d="M43 18 L48 8 L37 14 Z" fill="#ffd54a"/><path d="M18 22 C18 17 23 14 32 14 C41 14 46 17 46 22 C46 27 40 29 32 29 C24 29 18 27 18 22 Z" fill="#ffd54a"/><circle cx="26" cy="21.5" r="1.9" fill="#0b1220"/><circle cx="38" cy="21.5" r="1.9" fill="#0b1220"/><path d="M30 25.4 h4 l-2 2.2 z" fill="#0b1220"/><path d="M35.5 32 L22 44 L30 44 L25.5 57 L43 41 L34 41 L38.5 32 Z" fill="#12b8a6"/></svg>
+    <span class="nm">闪电猫<em>SPEEDCAT · 中转加速</em></span>
+  </a>
+  <div class="menu" id="siteMenu"><a href="../">首页</a><a href="../download/">客户端下载</a><a href="../pricing/">套餐与计费</a><a href="../features/">线路与节点</a><a href="../guide/">配置教程</a><a href="../articles/">技术笔记</a><a href="../status/" aria-current="page">线路监测</a><a href="../faq/">常见问题</a><a href="../about/">关于</a></div>
+  <a class="buy" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+  <button class="hamb" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="siteMenu"><i></i><i></i><i></i></button>
+</nav>
+</header>
+<main id="main">
+<section class="pagehead"><div class="shell"><nav class="trail" aria-label="面包屑"><a href="../">首页</a><em>/</em><span>线路监测</span></nav><h1>每小时的探测数据，好看难看都留着</h1><p class="intro">下面这张表每 60 分钟刷新一次，取入口机到落地的 ICMP 与 TCP 握手探测结果。中位数反映常态，P95 反映晚高峰最差的那 5% 时间。</p></div></section>
+<div class="pagebody"><div class="shell">
+<p class="sm dim">最近一轮探测：2026-12-07 20:45（北京时间）· 覆盖 26 条线路中的 12 条主力 · 备用线路不参与公示</p>
+<div class="scroll-box" style="margin:16px 0 26px">
+<table class="grid-tb">
+  <caption>主力线路实时探测（仅展示状态与统计值，不公开落地 IP）</caption>
+  <thead><tr><th>编号</th><th>落地</th><th>回程线路</th><th>P50</th><th>P95</th><th>丢包</th><th>状态</th><th>最近探测</th></tr></thead>
+  <tbody><tr><td>HK-01</td><td>香港 · 葵涌</td><td>电信 CN2 GIA</td><td class="n">20 ms</td><td class="n">28 ms</td><td class="n">0.00%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:45</td></tr><tr><td>HK-04</td><td>香港 · 将军澳</td><td>移动 CMI</td><td class="n">27 ms</td><td class="n">41 ms</td><td class="n">0.02%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:45</td></tr><tr><td>HK-07</td><td>香港 · 荃湾</td><td>联通 AS9929</td><td class="n">23 ms</td><td class="n">35 ms</td><td class="n">0.00%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:44</td></tr><tr><td>JP-02</td><td>日本 · 东京</td><td>JPIX 中转</td><td class="n">34 ms</td><td class="n">52 ms</td><td class="n">0.05%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:45</td></tr><tr><td>JP-06</td><td>日本 · 大阪</td><td>IIJ 直连</td><td class="n">42 ms</td><td class="n">61 ms</td><td class="n">0.00%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:44</td></tr><tr><td>JP-09</td><td>日本 · 东京</td><td>家宽落地</td><td class="n">38 ms</td><td class="n">70 ms</td><td class="n">0.11%</td><td><span class="state warn">晚高峰抖动</span></td><td>2026-12-07 20:43</td></tr><tr><td>SG-03</td><td>新加坡 · 大成</td><td>原生 IP</td><td class="n">55 ms</td><td class="n">78 ms</td><td class="n">0.03%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:45</td></tr><tr><td>SG-05</td><td>新加坡 · 裕廊</td><td>通用中转</td><td class="n">58 ms</td><td class="n">88 ms</td><td class="n">0.06%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:44</td></tr><tr><td>TW-02</td><td>台湾 · 板桥</td><td>HiNet</td><td class="n">47 ms</td><td class="n">63 ms</td><td class="n">0.00%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:45</td></tr><tr><td>US-04</td><td>美国 · 圣何塞</td><td>CUVIP</td><td class="n">138 ms</td><td class="n">176 ms</td><td class="n">0.09%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:45</td></tr><tr><td>US-08</td><td>美国 · 洛杉矶</td><td>原生 IP</td><td class="n">151 ms</td><td class="n">198 ms</td><td class="n">0.14%</td><td><span class="state warn">丢包偏高</span></td><td>2026-12-07 20:43</td></tr><tr><td>DE-01</td><td>德国 · 法兰克福</td><td>通用中转</td><td class="n">192 ms</td><td class="n">231 ms</td><td class="n">0.04%</td><td><span class="state ok">在线</span></td><td>2026-12-07 20:44</td></tr></tbody>
+</table>
+</div>
+<h2>探测方法</h2>
+<ul>
+  <li>每台入口机对每条落地发 20 个 ICMP 包，间隔 200 ms，取中位数与 P95；</li>
+  <li>再做一轮 TCP 三段握手，确认端口未被中间设备拦截；</li>
+  <li>连续 3 轮丢包超过 3% 判定为异常，页面标黄；超过 8% 标红并按预案切换到备用；</li>
+  <li>原始记录保存 30 天，可按编号 + 日期向客服索取 CSV。</li>
+</ul>
+<div class="flagbox"><b>关于「为什么有的线路一直标黄」：</b>JP-09 是家宽落地，晚高峰受归属宽带自身拥塞影响，抖动本来就比其他线路大，我们没有为了好看把它下架。如果你只要稳定，选 IPLC 类的主力线路就好。</div>
+<h2>近 30 天故障记录</h2>
+<table>
+  <thead><tr><th>时间</th><th>影响线路</th><th>现象</th><th>原因</th><th>处理时长</th></tr></thead>
+  <tbody>
+    <tr><td>2026-12-03 21:12</td><td>US-08</td><td>丢包升至 18%，视频缓冲</td><td>落地机房上联设备板卡异常</td><td class="n">47 分钟</td></tr>
+    <tr><td>2026-11-27 04:20</td><td>全部</td><td>订阅拉取失败约 12 分钟</td><td>面板升级时数据库连接池耗尽</td><td class="n">12 分钟</td></tr>
+    <tr><td>2026-11-19 20:35</td><td>JP-02、JP-06</td><td>延迟升至 120 ms 以上</td><td>国际出口拥塞，非我方设备</td><td class="n">1 小时 20 分</td></tr>
+    <tr><td>2026-11-11 15:40</td><td>HK-04</td><td>连接建立失败</td><td>证书过期，自动续签任务未触发</td><td class="n">9 分钟</td></tr>
+  </tbody>
+</table>
+<p>我们不用「已修复请重试」这类说法收尾。每次故障在工单系统里都有时间线，写明了谁看的、怎么判的、改了什么。</p>
+</div></div>
+<section data-seo-expand="1" class="section"><div class="wrap"><h2 style="margin-top:32px">这张表应该怎么读</h2>
+<p>状态页的数字只回答一个问题：同一台测速机、同一个时间窗内，哪条入口的握手更快。它不回答“能不能访问某个站点”，也不代表你本机的真实体感，因为你的运营商、所在城市、家庭网络设备都会在测速机与入口之间再插入一段变量。</p><h3 style="margin-top:22px">三类常见误读</h3><ul><li><strong>只看单次数值</strong>：一次 170ms 可能只是恰好撞上一次路由抖动，判断一条线路是否可用，应当看连续 7 天同一时段的中位数与波动幅度，而不是当前这一行。</li><li><strong>把延迟当带宽</strong>：握手 60ms 不等于能跑满 4K，握手只测了 TCP 三次往返；实际吞吐由入口带宽、落地出口与对端服务器共同决定。</li><li><strong>跨地区横向比大小</strong>：香港 62ms 与东京 98ms 之间没有优劣关系，它们服务的是不同目的地，选哪条取决于你要访问的服务在哪个区域。</li></ul><h3 style="margin-top:22px">波动条怎么理解</h3><p>波动条显示的是近 7 天每天同一时段的相对高度，柱越高代表当次握手越慢。连续三天出现高位才说明线路有系统性问题；只有一天的孤立高点通常是上游临时调度。</p><h3 style="margin-top:22px">发现问题后的处理顺序</h3><ul><li>先在客户端里对同一节点做 5 次以上的连续测速，确认不是本地网络抖动。</li><li>切换到同区域另一条入口，对比是否同样偏高，用来区分“单节点问题”与“整片区域拥塞”。</li><li>确认订阅已更新到最新配置，旧配置可能仍指向已下线的入口。</li><li>以上三步都正常但体验仍差，再向工单系统提交时间段、本地运营商与测速截图。</li></ul><p>采集口径固定为 TCP 三次握手往返时间，机位位于华东地区；移动、联通与境外机位的读数会与表内有系统性偏差，因此这份数据只用于横向比较趋势，不作为速度承诺。</p></div></section>
+</main>
+<footer class="colophon">
+<div class="shell cols">
+  <div>
+    <p class="brandline">闪电猫 SPEEDCAT <em>speedcatcloud.com.cn</em></p>
+    <p>入口机放在上海电信与广州联通，出海方向从香港葵涌经中转站兜到东京品川与圣何塞。客户端每三分钟探一次丢包，超过阈值自己换路，PC、手机、平板、软路由共用一份订阅。</p>
+    <p class="meta">客服电话：400-8862-473（每日 09:00–23:00 人工）<br>客服邮箱：<a href="mailto:support@speedcatcloud.com.cn">support@speedcatcloud.com.cn</a><br>巡检时间：每日 04:00 / 15:30 两轮</p>
+  </div>
+  <div><h4>产品</h4><ul>
+    <li><a href="../download/">客户端下载</a></li>
+    <li><a href="../pricing/">套餐与计费</a></li>
+    <li><a href="../features/">线路与节点</a></li>
+    <li><a href="../status/">线路监测</a></li>
+  </ul></div>
+  <div><h4>帮助</h4><ul>
+    <li><a href="../guide/">配置教程</a></li>
+    <li><a href="../guide/first-run/">首次连接</a></li>
+    <li><a href="../faq/">常见问题</a></li>
+    <li><a href="../contact/">联系我们</a></li>
+  </ul></div>
+  <div><h4>关于</h4><ul>
+    <li><a href="../about/">关于闪电猫</a></li>
+    <li><a href="../articles/">技术笔记</a></li>
+    <li><a href="../legal/terms/">服务条款</a></li>
+    <li><a href="../legal/privacy/">隐私说明</a></li>
+  </ul></div>
+</div>
+<div class="shell base">
+  <p>© 2026 杭州闪电猫网络技术服务有限公司 · speedcatcloud.com.cn</p>
+  <p><a href="../legal/terms/">服务条款</a> · <a href="../legal/privacy/">隐私说明</a> · <a href="../sitemap.xml">网站地图</a></p>
+</div>
+</footer>
+<button class="gotop" type="button" aria-label="回到顶部">↑</button>
+<div class="adpop" id="adPopup" role="dialog" aria-modal="false" aria-labelledby="popup-title" aria-hidden="true">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../assets/ad-popup.png" alt="Clash 机场推荐广告" decoding="async" referrerpolicy="no-referrer" data-fallback="../assets/ad-popup.png" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

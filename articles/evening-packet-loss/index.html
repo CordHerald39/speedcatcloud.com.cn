@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>晚八点必抖：一次跨省家宽丢包的完整排查 - 闪电猫技术笔记</title>
+<meta name="description" content="用户报每天 20:10 开始卡、22:40 自己好。我们从入口机顺着上游摸到用户的 PPPoE 会话，最后定位到一条被邻居挤满的 OLT 上，附三条命令的验证方法。">
+<meta name="keywords" content="晚高峰,丢包,PPPoE,OLT,线路排查">
+<meta name="author" content="闪电猫 SpeedCat 线路运维组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://speedcatcloud.com.cn/articles/evening-packet-loss/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电猫 SpeedCat">
+<meta property="og:title" content="晚八点必抖：一次跨省家宽丢包的完整排查 - 闪电猫技术笔记">
+<meta property="og:description" content="用户报每天 20:10 开始卡、22:40 自己好。我们从入口机顺着上游摸到用户的 PPPoE 会话，最后定位到一条被邻居挤满的 OLT 上，附三条命令的验证方法。">
+<meta property="og:url" content="https://speedcatcloud.com.cn/articles/evening-packet-loss/">
+<meta property="og:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="晚八点必抖：一次跨省家宽丢包的完整排查 - 闪电猫技术笔记">
+<meta name="twitter:description" content="用户报每天 20:10 开始卡、22:40 自己好。我们从入口机顺着上游摸到用户的 PPPoE 会话，最后定位到一条被邻居挤满的 OLT 上，附三条命令的验证方法。">
+<meta name="twitter:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="preload" as="style" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "闪电猫 SpeedCat", "alternateName": "SpeedCat", "url": "https://speedcatcloud.com.cn/", "logo": "https://speedcatcloud.com.cn/assets/icon-512.png", "email": "support@speedcatcloud.com.cn", "telephone": "400-8862-473", "foundingDate": "2019-04", "address": {"@type": "PostalAddress", "addressLocality": "杭州市", "addressRegion": "浙江省", "addressCountry": "CN"}, "contactPoint": {"@type": "ContactPoint", "telephone": "400-8862-473", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://speedcatcloud.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "技术笔记",
+      "item": "https://speedcatcloud.com.cn/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "晚八点必抖：一次跨省家宽丢包的完整排查",
+      "item": "https://speedcatcloud.com.cn/articles/evening-packet-loss/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "晚八点必抖：一次跨省家宽丢包的完整排查", "description": "用户报每天 20:10 开始卡、22:40 自己好。我们从入口机顺着上游摸到用户的 PPPoE 会话，最后定位到一条被邻居挤满的 OLT 上，附三条命令的验证方法。", "datePublished": "2026-12-06", "dateModified": "2026-12-06", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://speedcatcloud.com.cn/articles/evening-packet-loss/"}, "image": "https://speedcatcloud.com.cn/assets/og-cover.png", "author": {"@type": "Organization", "name": "闪电猫 线路运维组", "url": "https://speedcatcloud.com.cn/about/"}, "publisher": {"@type": "Organization", "name": "闪电猫 SpeedCat", "logo": {"@type": "ImageObject", "url": "https://speedcatcloud.com.cn/assets/icon-512.png"}}, "articleSection": "线路排查", "keywords": "晚高峰,丢包,PPPoE,OLT,线路排查", "wordCount": 1800}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="alertbar" role="complementary" aria-label="站点公告">
+  <span class="tag-ad">广告</span>
+  <p>注册即送 <strong>7 天全线路体验 + 5 GB 流量</strong>，Windows、安卓、iOS、Mac 与软路由共用同一份订阅</p>
+  <a class="ab-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+  <button class="ab-x" type="button" aria-label="关闭公告">×</button>
+</div>
+<header class="masthead">
+<nav class="shell bar" aria-label="主导航">
+  <a class="brand" href="../../">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><path d="M21 18 L16 8 L27 14 Z" fill="#ffd54a"/><path d="M43 18 L48 8 L37 14 Z" fill="#ffd54a"/><path d="M18 22 C18 17 23 14 32 14 C41 14 46 17 46 22 C46 27 40 29 32 29 C24 29 18 27 18 22 Z" fill="#ffd54a"/><circle cx="26" cy="21.5" r="1.9" fill="#0b1220"/><circle cx="38" cy="21.5" r="1.9" fill="#0b1220"/><path d="M30 25.4 h4 l-2 2.2 z" fill="#0b1220"/><path d="M35.5 32 L22 44 L30 44 L25.5 57 L43 41 L34 41 L38.5 32 Z" fill="#12b8a6"/></svg>
+    <span class="nm">闪电猫<em>SPEEDCAT · 中转加速</em></span>
+  </a>
+  <div class="menu" id="siteMenu"><a href="../../">首页</a><a href="../../download/">客户端下载</a><a href="../../pricing/">套餐与计费</a><a href="../../features/">线路与节点</a><a href="../../guide/">配置教程</a><a href="../../articles/" aria-current="page">技术笔记</a><a href="../../status/">线路监测</a><a href="../../faq/">常见问题</a><a href="../../about/">关于</a></div>
+  <a class="buy" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+  <button class="hamb" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="siteMenu"><i></i><i></i><i></i></button>
+</nav>
+</header>
+<main id="main"><div class="shell">
+<nav class="trail" aria-label="面包屑" style="padding-top:14px"><a href="../../">首页</a><em>/</em><a href="../">技术笔记</a><em>/</em><span>线路排查</span></nav>
+<div class="article-grid">
+<article class="article">
+  <h1>晚八点必抖：一次跨省家宽丢包的完整排查</h1>
+  <div class="meta"><span>2026-12-06</span><span>更新于 2026-12-06</span><span>约 9 分钟读完</span><span>线路运维组</span></div>
+  <div class="article-body">
+  <p style="color:var(--text-2);font-size:16.8px">这条工单值得写下来，因为它几乎踩满了「以为是机场问题」的所有误判路径。结论是用户家那条宽带的上联拥塞，但我们花了四天才敢这么下结论。</p>
+  
+<h2 id="s1">工单原文</h2>
+<p>「每天 20:10 以后开始卡，视频要缓冲，游戏 ping 从 40 涨到 320，22:40 左右自己好。白天完全正常。我已经换了三条线路，还是这样。」</p>
+<p>「换了三条线路还是这样」这句是关键。它基本排除了单条转的问题，把嫌疑收窄到两个地方：用户本地出口，或者四条入口共用的上游。后者如果真出问题，那晚的工单就不会只有这一张。</p>
+
+<h2 id="s2">第一步：先分清是丢包还是带宽</h2>
+<p>「卡」是个笼统词。带宽不足和丢包率高，排查路线完全相反：前者看吞吐曲线，后者看延迟抖动。我们让用户在高峰期跑三条命令，分别打向网关、入口机、落地：</p>
+<pre><code>REM Windows 下连发 100 个包
+ping -n 100 192.168.1.1
+ping -n 100 入口机地址
+ping -n 100 落地地址
+
+REM Linux/macOS 下看抖动
+mtr -rwzc 100 落地地址</code></pre>
+<p>结果很干净：网关 0% 丢包、0.4 ms；入口机 <b>2.8%</b> 丢包，延迟从 12 ms 涨到 90 ms，抖动 60 ms 以上；落地 4.1%。也就是说问题落在「家宽 → 入口」这一段，我们内部是干净的。</p>
+
+<h2 id="s3">第二步：把入口机的探测记录拉出来</h2>
+<p>入口机对每个用户 IP 都在做被动统计，能看到同一 IP 的建连成功率与时序。把该用户的时间范围拉出来后，出现了一个非常规整的形状：每晚 20:05 到 22:35，建连成功率从 99.6% 掉到 71%，其余时间满分。规整到分钟级的劣化，通常不是随机拥塞，而是某个设备在固定时段被压满。</p>
+<div class="quote"><p>经验值：随机拥塞的曲线是麻的，有明确起止时间的曲线是结构性的。前者换路就能绕开，后者绕不开，必须找到源。</p></div>
+
+<h2 id="s4">第三步：嫌疑收敛到 PPPoE 会话</h2>
+<p>我们请用户做了三组对照：</p>
+<ol>
+  <li>用手机 4G 开热点，同一个客户端、同一条线路，晚八点完全不卡——排除客户端与线路；</li>
+  <li>家里两台电脑同时 ping 入口，一台有线一台 Wi-Fi，丢包率相差不到 0.3%——排除室内 Wi-Fi 与路由器；</li>
+  <li>把光猫断电 30 秒后重拨，重新拿到一个 PPPoE 地址，当晚丢包率降到 0.4%——嫌疑锁定在「旧会话所在的那条上联」。</li>
+</ol>
+<p>第二步和第三步合起来，基本可以确认：光猫到局端这一段里，某个 OLT 的上联在晚高峰被同小区的用户挤满。重拨之所以有效，是因为 PPPoE 分配到了另外一块板卡的地址池。</p>
+
+<h2 id="s5">第四步：怎么验证，以及怎么和运营商说</h2>
+<p>不要一上来就说「你们网络有问题」，运营商看不到你的体感。提供一个能被他们复核的证据链，成功率会高很多：</p>
+<ul>
+  <li>连续 5 天的 ping 记录（时间、丢包率、平均延迟），标注劣化时间段；</li>
+  <li>同一条命令在 4G 下的对照组；</li>
+  <li>重拨前后的对比，说明「换地址就好了」；</li>
+  <li>光猫型号与固件版本，以及 PON 口的收发光功率（光猫管理页能看到，正常区间 -8 dBm 到 -27 dBm）。</li>
+</ul>
+<p>这次的处理结果是运营商给该片区加了一块板卡，两周后夜间丢包回到 0.05%。加板卡之前，用户靠每晚重拨一次顶过去。</p>
+
+<h2 id="s6">这次留下的三条经验</h2>
+<ol>
+  <li><b>先分清丢包与带宽。</b>用 ping 和 mtr，两分钟就能定性，别直接去测速。</li>
+  <li><b>时间规整 = 结构性问题。</b>分钟级起止的劣化，先怀疑设备与上联，而不是线路本身。</li>
+  <li><b>重拨是最便宜的验证手段。</b>换 IP 就好，说明问题在会话所在的那条路径上，而不是家宽整体。</li>
+</ol>
+
+<h2 id="s7">顺带说一个常见误判</h2>
+<p>还有一类客户报「晚上卡」，结果是家里的路由器在夜里同步云盘。判断方法是看路由器面板上的实时流量：代理每秒 300 KB，局域网内某台设备却在跑 8 MB。这种「自己把自己挤爆」的情况，我们一个月能接到七八单。</p>
+
+  <div class="chips"><a href="../../articles/">#线路排查</a><span>#闪电猫</span><span>#实测记录</span></div>
+  <div class="prevnext">
+    <a href="../reality-vs-hysteria2/">← REALITY 与 Hysteria2 的取舍</a>
+    <a href="../reality-vs-hysteria2/">REALITY 与 Hysteria2 的取舍 →</a>
+  </div>
+  </div>
+</article>
+<div class="rail">
+<aside class="rail-ad" aria-label="广告位">
+  <span class="tag-ad">广告</span>
+  <h3>同类服务横向对照</h3>
+  <p>把四家主流中转服务按入口数、UDP 支持、客户端数量、退款窗口摆在一张表里，自己判断。</p>
+  <ul>
+    <li><span>独立入口</span><b>4 个</b></li>
+    <li><span>中转线路</span><b>26 条</b></li>
+    <li><span>UDP 完整转发</span><b>支持</b></li>
+    <li><span>注册体验</span><b>7 天</b></li>
+  </ul>
+  <a class="go-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">加速器下载</a>
+</aside>
+<aside class="rail-box"><h3>相关阅读</h3><ul>
+<li><a href="../clash-subscription-structure/">Clash 订阅结构解剖</a></li>
+<li><a href="../openwrt-proxy-mtu/">软路由的 MTU 与 DNS 坑</a></li>
+<li><a href="../../status/">线路监测</a></li>
+<li><a href="../../guide/">配置教程</a></li>
+</ul></aside>
+</div>
+</div></div>
+<section class="endcta"><div class="shell">
+<h2>想看这些数据的实时版本？</h2>
+<p>监测页每小时更新 12 条主力线路的中位数、P95 与丢包率，保留 30 天。</p>
+<a class="btn btn-solid" href="../../status/">打开监测页</a>
+<a class="btn btn-line" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+</div></section>
+</main>
+<footer class="colophon">
+<div class="shell cols">
+  <div>
+    <p class="brandline">闪电猫 SPEEDCAT <em>speedcatcloud.com.cn</em></p>
+    <p>入口机放在上海电信与广州联通，出海方向从香港葵涌经中转站兜到东京品川与圣何塞。客户端每三分钟探一次丢包，超过阈值自己换路，PC、手机、平板、软路由共用一份订阅。</p>
+    <p class="meta">客服电话：400-8862-473（每日 09:00–23:00 人工）<br>客服邮箱：<a href="mailto:support@speedcatcloud.com.cn">support@speedcatcloud.com.cn</a><br>巡检时间：每日 04:00 / 15:30 两轮</p>
+  </div>
+  <div><h4>产品</h4><ul>
+    <li><a href="../../download/">客户端下载</a></li>
+    <li><a href="../../pricing/">套餐与计费</a></li>
+    <li><a href="../../features/">线路与节点</a></li>
+    <li><a href="../../status/">线路监测</a></li>
+  </ul></div>
+  <div><h4>帮助</h4><ul>
+    <li><a href="../../guide/">配置教程</a></li>
+    <li><a href="../../guide/first-run/">首次连接</a></li>
+    <li><a href="../../faq/">常见问题</a></li>
+    <li><a href="../../contact/">联系我们</a></li>
+  </ul></div>
+  <div><h4>关于</h4><ul>
+    <li><a href="../../about/">关于闪电猫</a></li>
+    <li><a href="../../articles/">技术笔记</a></li>
+    <li><a href="../../legal/terms/">服务条款</a></li>
+    <li><a href="../../legal/privacy/">隐私说明</a></li>
+  </ul></div>
+</div>
+<div class="shell base">
+  <p>© 2026 杭州闪电猫网络技术服务有限公司 · speedcatcloud.com.cn</p>
+  <p><a href="../../legal/terms/">服务条款</a> · <a href="../../legal/privacy/">隐私说明</a> · <a href="../../sitemap.xml">网站地图</a></p>
+</div>
+</footer>
+<button class="gotop" type="button" aria-label="回到顶部">↑</button>
+<div class="adpop" id="adPopup" role="dialog" aria-modal="false" aria-labelledby="popup-title" aria-hidden="true">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../../assets/ad-popup.png" alt="Clash 机场推荐广告" decoding="async" referrerpolicy="no-referrer" data-fallback="../../assets/ad-popup.png" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REALITY 与 Hysteria2 的取舍：一份实测口径 - 闪电猫技术笔记</title>
+<meta name="description" content="同一套入口机上同时跑 VLESS+REALITY 与 Hysteria2，对比握手耗时、弱网重传、UDP 损耗与 CPU 占用，并说明什么场景下应该把两者混着配。">
+<meta name="keywords" content="REALITY,Hysteria2,QUIC,协议对比,弱网">
+<meta name="author" content="闪电猫 SpeedCat 线路运维组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://speedcatcloud.com.cn/articles/reality-vs-hysteria2/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电猫 SpeedCat">
+<meta property="og:title" content="REALITY 与 Hysteria2 的取舍：一份实测口径 - 闪电猫技术笔记">
+<meta property="og:description" content="同一套入口机上同时跑 VLESS+REALITY 与 Hysteria2，对比握手耗时、弱网重传、UDP 损耗与 CPU 占用，并说明什么场景下应该把两者混着配。">
+<meta property="og:url" content="https://speedcatcloud.com.cn/articles/reality-vs-hysteria2/">
+<meta property="og:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="REALITY 与 Hysteria2 的取舍：一份实测口径 - 闪电猫技术笔记">
+<meta name="twitter:description" content="同一套入口机上同时跑 VLESS+REALITY 与 Hysteria2，对比握手耗时、弱网重传、UDP 损耗与 CPU 占用，并说明什么场景下应该把两者混着配。">
+<meta name="twitter:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="preload" as="style" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "闪电猫 SpeedCat", "alternateName": "SpeedCat", "url": "https://speedcatcloud.com.cn/", "logo": "https://speedcatcloud.com.cn/assets/icon-512.png", "email": "support@speedcatcloud.com.cn", "telephone": "400-8862-473", "foundingDate": "2019-04", "address": {"@type": "PostalAddress", "addressLocality": "杭州市", "addressRegion": "浙江省", "addressCountry": "CN"}, "contactPoint": {"@type": "ContactPoint", "telephone": "400-8862-473", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://speedcatcloud.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "技术笔记",
+      "item": "https://speedcatcloud.com.cn/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "REALITY 与 Hysteria2 的取舍：一份实测口径",
+      "item": "https://speedcatcloud.com.cn/articles/reality-vs-hysteria2/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "REALITY 与 Hysteria2 的取舍：一份实测口径", "description": "同一套入口机上同时跑 VLESS+REALITY 与 Hysteria2，对比握手耗时、弱网重传、UDP 损耗与 CPU 占用，并说明什么场景下应该把两者混着配。", "datePublished": "2026-12-01", "dateModified": "2026-12-03", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://speedcatcloud.com.cn/articles/reality-vs-hysteria2/"}, "image": "https://speedcatcloud.com.cn/assets/og-cover.png", "author": {"@type": "Organization", "name": "闪电猫 线路运维组", "url": "https://speedcatcloud.com.cn/about/"}, "publisher": {"@type": "Organization", "name": "闪电猫 SpeedCat", "logo": {"@type": "ImageObject", "url": "https://speedcatcloud.com.cn/assets/icon-512.png"}}, "articleSection": "协议选型", "keywords": "REALITY,Hysteria2,QUIC,协议对比,弱网", "wordCount": 1800}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="alertbar" role="complementary" aria-label="站点公告">
+  <span class="tag-ad">广告</span>
+  <p>注册即送 <strong>7 天全线路体验 + 5 GB 流量</strong>，Windows、安卓、iOS、Mac 与软路由共用同一份订阅</p>
+  <a class="ab-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+  <button class="ab-x" type="button" aria-label="关闭公告">×</button>
+</div>
+<header class="masthead">
+<nav class="shell bar" aria-label="主导航">
+  <a class="brand" href="../../">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><path d="M21 18 L16 8 L27 14 Z" fill="#ffd54a"/><path d="M43 18 L48 8 L37 14 Z" fill="#ffd54a"/><path d="M18 22 C18 17 23 14 32 14 C41 14 46 17 46 22 C46 27 40 29 32 29 C24 29 18 27 18 22 Z" fill="#ffd54a"/><circle cx="26" cy="21.5" r="1.9" fill="#0b1220"/><circle cx="38" cy="21.5" r="1.9" fill="#0b1220"/><path d="M30 25.4 h4 l-2 2.2 z" fill="#0b1220"/><path d="M35.5 32 L22 44 L30 44 L25.5 57 L43 41 L34 41 L38.5 32 Z" fill="#12b8a6"/></svg>
+    <span class="nm">闪电猫<em>SPEEDCAT · 中转加速</em></span>
+  </a>
+  <div class="menu" id="siteMenu"><a href="../../">首页</a><a href="../../download/">客户端下载</a><a href="../../pricing/">套餐与计费</a><a href="../../features/">线路与节点</a><a href="../../guide/">配置教程</a><a href="../../articles/" aria-current="page">技术笔记</a><a href="../../status/">线路监测</a><a href="../../faq/">常见问题</a><a href="../../about/">关于</a></div>
+  <a class="buy" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+  <button class="hamb" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="siteMenu"><i></i><i></i><i></i></button>
+</nav>
+</header>
+<main id="main"><div class="shell">
+<nav class="trail" aria-label="面包屑" style="padding-top:14px"><a href="../../">首页</a><em>/</em><a href="../">技术笔记</a><em>/</em><span>协议选型</span></nav>
+<div class="article-grid">
+<article class="article">
+  <h1>REALITY 与 Hysteria2 的取舍：一份实测口径</h1>
+  <div class="meta"><span>2026-12-01</span><span>更新于 2026-12-03</span><span>约 11 分钟读完</span><span>线路运维组</span></div>
+  <div class="article-body">
+  <p style="color:var(--text-2);font-size:16.8px">选协议的讨论很容易变成信仰之争。我们干脆在同一台机器、同一段时间、同一批落地跑了一组对照，把能测的都测出来，剩下的交给场景判断。</p>
+  
+<h2 id="s1">测试条件</h2>
+<table>
+  <thead><tr><th>项</th><th>配置</th></tr></thead>
+  <tbody>
+    <tr><td>入口机</td><td>上海电信 10 Gbps，8 核 16 G，开 BBR</td></tr>
+    <tr><td>落地</td><td>东京品川，经香港 IPLC 中转</td></tr>
+    <tr><td>客户端</td><td>Windows 11 x64，1 Gbps 家宽，有线</td></tr>
+    <tr><td>样本</td><td>每种协议连续 6 天，每天 08:00–24:00 各 4 轮</td></tr>
+    <tr><td>指标</td><td>TCP 握手耗时、首字节时间、吞吐、丢包 20% 下的吞吐、CPU 单核占用</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2">握手与首字节</h2>
+<p>REALITY 的优点是握手伪装成正常 TLS，在正常网络下与真实的 HTTPS 请求没有可区分的特征，握手耗时约 1 个 RTT。Hysteria2 基于 QUIC，需要 1-RTT 甚至 0-RTT（有缓存时），首字节时间反而更短。实测：</p>
+<table>
+  <thead><tr><th>指标</th><th>REALITY (TCP)</th><th>Hysteria2 (QUIC)</th></tr></thead>
+  <tbody>
+    <tr><td>完整握手</td><td class="n">52 ms</td><td class="n">38 ms</td></tr>
+    <tr><td>首字节时间</td><td class="n">78 ms</td><td class="n">64 ms</td></tr>
+    <tr><td>并发 200 连接建立</td><td class="n">1.9 s</td><td class="n">1.1 s</td></tr>
+  </tbody>
+</table>
+<p>顺手一提，QUIC 的多路复用让「一个网站开 30 个连接」的场景快得不明显，但首屏时间确实短了 10–14 ms。这点差距对单页应用可以忽略，对批量点开的页面列表就有体感了。</p>
+
+<h2 id="s3">弱网：差距在这里拉开</h2>
+<p>我们用一个 tc 规则在客户端的出向注入丢包，看吞吐怎么掉：</p>
+<table>
+  <thead><tr><th>注入丢包</th><th>REALITY</th><th>Hysteria2</th></tr></thead>
+  <tbody>
+    <tr><td>0%</td><td class="n">412 Mbps</td><td class="n">388 Mbps</td></tr>
+    <tr><td>5%</td><td class="n">148 Mbps</td><td class="n">271 Mbps</td></tr>
+    <tr><td>10%</td><td class="n">62 Mbps</td><td class="n">189 Mbps</td></tr>
+    <tr><td>20%</td><td class="n">14 Mbps</td><td class="n">96 Mbps</td></tr>
+    <tr><td>30%</td><td class="n">3 Mbps</td><td class="n">41 Mbps</td></tr>
+  </tbody>
+</table>
+<p>差距的来源很清楚：TCP 把丢包当成拥塞信号，一丢就退窗口；QUIC 在应用层维护独立的数据流，可以只重传丢失的那个流，并且用更激进的 FEC。所以地铁、高铁、酒店 Wi-Fi 这类丢包 5–20% 的场景，Hysteria2 的优势是压倒性的。</p>
+
+<h2 id="s4">代价：CPU 与特征</h2>
+<p>QUIC 的用户态实现吃 CPU。同一台 8 核机器，REALITY 跑满 2 Gbps 时单核占用 34%，Hysteria2 跑到 1 Gbps 时单核已经 61%。在软路由那种弱 CPU 上，这个差别很直观：跑 Hysteria2 能把路由器的核跑满，导致代理外的一切都变慢。</p>
+<p>另一点是特征。QUIC 在 UDP 上明文可见的包尺寸与节奏，会让它在某些网络环境里更容易被识别与限速。REALITY 套在 TLS 上，至少在包层面与其他 HTTPS 流量难以区分。所以我们不会把 Hysteria2 放在主力通用线路上。</p>
+
+<h2 id="s5">我们的配置结论</h2>
+<ul>
+  <li><b>默认 REality/TCP</b>：网页、下载、视频，带宽优先，CPU 友好；</li>
+  <li><b>游戏与语音走 Hysteria2</b>：UDP 密集且对抖动敏感，QUIC 的恢复能力直接转化成手感；</li>
+  <li><b>弱网场景自动切换</b>：客户端检测到连续 15 秒丢包超过 8%，会提示并建议切到 Hysteria2 线路；</li>
+  <li><b>路由器端不走 Hysteria2</b>：除非 CPU 是四核 A53 以上，否则核不够。</li>
+</ul>
+<div class="quote"><p>一句话总结：在好网络里两个都够用，在坏网络里只有 QUIC 撑得住，在弱机器上只有 TCP 撑得住。三个条件一摆，答案基本就出来了。</p></div>
+
+  <div class="chips"><a href="../../articles/">#协议选型</a><span>#闪电猫</span><span>#实测记录</span></div>
+  <div class="prevnext">
+    <a href="../evening-packet-loss/">← 晚八点必抖</a>
+    <a href="../clash-subscription-structure/">Clash 订阅结构解剖 →</a>
+  </div>
+  </div>
+</article>
+<div class="rail">
+<aside class="rail-ad" aria-label="广告位">
+  <span class="tag-ad">广告</span>
+  <h3>同类服务横向对照</h3>
+  <p>把四家主流中转服务按入口数、UDP 支持、客户端数量、退款窗口摆在一张表里，自己判断。</p>
+  <ul>
+    <li><span>独立入口</span><b>4 个</b></li>
+    <li><span>中转线路</span><b>26 条</b></li>
+    <li><span>UDP 完整转发</span><b>支持</b></li>
+    <li><span>注册体验</span><b>7 天</b></li>
+  </ul>
+  <a class="go-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">加速器下载</a>
+</aside>
+<aside class="rail-box"><h3>相关阅读</h3><ul>
+<li><a href="../clash-subscription-structure/">Clash 订阅结构解剖</a></li>
+<li><a href="../openwrt-proxy-mtu/">软路由的 MTU 与 DNS 坑</a></li>
+<li><a href="../../status/">线路监测</a></li>
+<li><a href="../../guide/">配置教程</a></li>
+</ul></aside>
+</div>
+</div></div>
+<section class="endcta"><div class="shell">
+<h2>想看这些数据的实时版本？</h2>
+<p>监测页每小时更新 12 条主力线路的中位数、P95 与丢包率，保留 30 天。</p>
+<a class="btn btn-solid" href="../../status/">打开监测页</a>
+<a class="btn btn-line" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+</div></section>
+</main>
+<footer class="colophon">
+<div class="shell cols">
+  <div>
+    <p class="brandline">闪电猫 SPEEDCAT <em>speedcatcloud.com.cn</em></p>
+    <p>入口机放在上海电信与广州联通，出海方向从香港葵涌经中转站兜到东京品川与圣何塞。客户端每三分钟探一次丢包，超过阈值自己换路，PC、手机、平板、软路由共用一份订阅。</p>
+    <p class="meta">客服电话：400-8862-473（每日 09:00–23:00 人工）<br>客服邮箱：<a href="mailto:support@speedcatcloud.com.cn">support@speedcatcloud.com.cn</a><br>巡检时间：每日 04:00 / 15:30 两轮</p>
+  </div>
+  <div><h4>产品</h4><ul>
+    <li><a href="../../download/">客户端下载</a></li>
+    <li><a href="../../pricing/">套餐与计费</a></li>
+    <li><a href="../../features/">线路与节点</a></li>
+    <li><a href="../../status/">线路监测</a></li>
+  </ul></div>
+  <div><h4>帮助</h4><ul>
+    <li><a href="../../guide/">配置教程</a></li>
+    <li><a href="../../guide/first-run/">首次连接</a></li>
+    <li><a href="../../faq/">常见问题</a></li>
+    <li><a href="../../contact/">联系我们</a></li>
+  </ul></div>
+  <div><h4>关于</h4><ul>
+    <li><a href="../../about/">关于闪电猫</a></li>
+    <li><a href="../../articles/">技术笔记</a></li>
+    <li><a href="../../legal/terms/">服务条款</a></li>
+    <li><a href="../../legal/privacy/">隐私说明</a></li>
+  </ul></div>
+</div>
+<div class="shell base">
+  <p>© 2026 杭州闪电猫网络技术服务有限公司 · speedcatcloud.com.cn</p>
+  <p><a href="../../legal/terms/">服务条款</a> · <a href="../../legal/privacy/">隐私说明</a> · <a href="../../sitemap.xml">网站地图</a></p>
+</div>
+</footer>
+<button class="gotop" type="button" aria-label="回到顶部">↑</button>
+<div class="adpop" id="adPopup" role="dialog" aria-modal="false" aria-labelledby="popup-title" aria-hidden="true">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../../assets/ad-popup.png" alt="Clash 机场推荐广告" decoding="async" referrerpolicy="no-referrer" data-fallback="../../assets/ad-popup.png" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

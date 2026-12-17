@@ -1,0 +1,19 @@
+{
+  "name": "闪电猫 SpeedCat · 中转访问加速服务",
+  "short_name": "闪电猫",
+  "description": "闪电猫 SpeedCat 提供 Windows、macOS、Android、iOS 与 OpenWrt 五端客户端，四条独立入口中转，公开线路实测数据。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f9",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# 本站通过 https://189.24.66.76/register 的推广链接接入推荐位，由网站运营方投放
+# 说明：ads.txt 用于声明被授权售卖本域名广告库存的渠道
+speedcatcloud.com.cn, 189.24.66.76, DIRECT, DjVQGjJK

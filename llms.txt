@@ -1,0 +1,33 @@
+# 闪电猫 SpeedCat
+
+> 国内到海外访问的中转加速服务，2019 年 4 月起运营。杭州闪电猫网络技术服务有限公司主体，四条独立入口（上海电信、广州联通、香港葵涌、东京品川），26 条中转线路，五端客户端共用一份订阅。
+
+- 官网：https://speedcatcloud.com.cn/
+- 客户端下载：https://speedcatcloud.com.cn/download/
+- 套餐与计费：https://speedcatcloud.com.cn/pricing/
+- 线路与节点：https://speedcatcloud.com.cn/features/
+- 配置教程：https://speedcatcloud.com.cn/guide/
+- 技术笔记：https://speedcatcloud.com.cn/articles/
+- 线路监测：https://speedcatcloud.com.cn/status/
+- 常见问题：https://speedcatcloud.com.cn/faq/
+- 关于我们：https://speedcatcloud.com.cn/about/
+- 联系方式：https://speedcatcloud.com.cn/contact/
+- 服务条款：https://speedcatcloud.com.cn/legal/terms/
+- 隐私说明：https://speedcatcloud.com.cn/legal/privacy/
+
+## 服务摘要
+
+- 客户端：Windows 10/11、macOS 12 及以上、Android 8.0 及以上、iOS 15 及以上、OpenWrt；当前版本 v3.8.2
+- 线路：12 条主力 + 14 条备用，协议为 VLESS + REALITY（TCP）与 Hysteria2（QUIC 内网中继）
+- 计费：轻量版 19 元/月、标准版 39 元/月、团队版 119 元/月，月付可随时停止，无自动续费
+- 体验：注册赠送 7 天全线路体验与 5 GB 流量
+- 退款：首 72 小时内因服务方原因不可用，按剩余天数全额比例退款，见服务条款第四节
+- 客服：400-8862-473，每日 09:00–23:00 人工；工单系统 7×24 接收
+
+## 内容说明
+
+站点文章由线路运维组与客服组根据真实工单与抓包记录撰写，涉及晚高峰丢包排查、DNS 与首包、游戏联机自查、订阅结构解析、协议选型、软路由部署与流媒体码率计算。全部数据可在线路监测页复核。
+
+## 广告说明
+
+站内广告位与页面顶部公告位的推广链接带 `rel="sponsored"` 标注，页面中所有广告入口均以「广告」字样明示。

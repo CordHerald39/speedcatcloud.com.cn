@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="闪电猫标志">
+  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <path d="M21 18 L16 8 L27 14 Z" fill="#ffd54a"/>
+  <path d="M43 18 L48 8 L37 14 Z" fill="#ffd54a"/>
+  <path d="M18 22 C18 17 23 14 32 14 C41 14 46 17 46 22 C46 27 40 29 32 29 C24 29 18 27 18 22 Z" fill="#ffd54a"/>
+  <circle cx="26" cy="21.5" r="1.9" fill="#0b1220"/>
+  <circle cx="38" cy="21.5" r="1.9" fill="#0b1220"/>
+  <path d="M30 25.4 h4 l-2 2.2 z" fill="#0b1220"/>
+  <path d="M35.5 32 L22 44 L30 44 L25.5 57 L43 41 L34 41 L38.5 32 Z" fill="#12b8a6"/>
+</svg>

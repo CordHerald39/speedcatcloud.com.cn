@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>闪电猫 SpeedCat 官网 - 五端中转加速器下载，26 条线路实测与最新版本说明 v3.8.2</title>
+<meta name="description" content="闪电猫 SpeedCat 提供 Windows、macOS、Android、iOS 与 OpenWrt 五端客户端，四条独立入口分发流量，26 条中转线路每小时公开实测延迟，附 Clash、sing-box、Surge 订阅配置说明与故障排查记录。">
+<meta name="keywords" content="闪电猫,SpeedCat,加速器,中转加速,机场,Clash 订阅,sing-box,节点测速,Windows 加速器,iOS 加速器,安卓加速器,软路由代理,OpenWrt">
+<meta name="author" content="闪电猫 SpeedCat 线路运维组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://speedcatcloud.com.cn/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="闪电猫 SpeedCat">
+<meta property="og:title" content="闪电猫 SpeedCat 官网 - 五端中转加速器下载，26 条线路实测与最新版本说明 v3.8.2">
+<meta property="og:description" content="闪电猫 SpeedCat 提供 Windows、macOS、Android、iOS 与 OpenWrt 五端客户端，四条独立入口分发流量，26 条中转线路每小时公开实测延迟，附 Clash、sing-box、Surge 订阅配置说明与故障排查记录。">
+<meta property="og:url" content="https://speedcatcloud.com.cn/">
+<meta property="og:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="闪电猫 SpeedCat 官网 - 五端中转加速器下载，26 条线路实测与最新版本说明 v3.8.2">
+<meta name="twitter:description" content="闪电猫 SpeedCat 提供 Windows、macOS、Android、iOS 与 OpenWrt 五端客户端，四条独立入口分发流量，26 条中转线路每小时公开实测延迟，附 Clash、sing-box、Surge 订阅配置说明与故障排查记录。">
+<meta name="twitter:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="preload" as="style" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "闪电猫 SpeedCat", "alternateName": "SpeedCat", "url": "https://speedcatcloud.com.cn/", "logo": "https://speedcatcloud.com.cn/assets/icon-512.png", "email": "support@speedcatcloud.com.cn", "telephone": "400-8862-473", "foundingDate": "2019-04", "address": {"@type": "PostalAddress", "addressLocality": "杭州市", "addressRegion": "浙江省", "addressCountry": "CN"}, "contactPoint": {"@type": "ContactPoint", "telephone": "400-8862-473", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"闪电猫 SpeedCat","url":"https://speedcatcloud.com.cn/","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"闪电猫 SpeedCat"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "闪电猫 SpeedCat 官网 - 五端中转加速器下载，26 条线路实测与最新版本说明 v3.8.2", "description": "闪电猫 SpeedCat 提供 Windows、macOS、Android、iOS 与 OpenWrt 五端客户端，四条独立入口分发流量，26 条中转线路每小时公开实测延迟，附 Clash、sing-box、Surge 订阅配置说明与故障排查记录。", "url": "https://speedcatcloud.com.cn/", "inLanguage": "zh-CN", "isPartOf": {"@type": "WebSite", "url": "https://speedcatcloud.com.cn/"}, "about": {"@type": "SoftwareApplication", "name": "闪电猫 SpeedCat 客户端", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows, macOS, Android, iOS, OpenWrt", "softwareVersion": "3.8.2", "offers": {"@type": "Offer", "price": "19", "priceCurrency": "CNY"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "闪电猫 SpeedCat 中转订阅", "description": "覆盖香港、日本、新加坡、台湾、美国与欧洲 26 条中转线路的订阅服务，支持五端客户端。", "brand": {"@type": "Brand", "name": "闪电猫 SpeedCat"}, "image": "https://speedcatcloud.com.cn/assets/og-cover.png", "offers": [{"@type": "Offer", "name": "轻量版 月付", "price": "19", "priceCurrency": "CNY", "availability": "https://schema.org/InStock", "url": "https://speedcatcloud.com.cn/pricing/"}, {"@type": "Offer", "name": "标准版 月付", "price": "39", "priceCurrency": "CNY", "availability": "https://schema.org/InStock", "url": "https://speedcatcloud.com.cn/pricing/"}, {"@type": "Offer", "name": "团队版 月付", "price": "119", "priceCurrency": "CNY", "availability": "https://schema.org/InStock", "url": "https://speedcatcloud.com.cn/pricing/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="alertbar" role="complementary" aria-label="站点公告">
+  <span class="tag-ad">广告</span>
+  <p>注册即送 <strong>7 天全线路体验 + 5 GB 流量</strong>，Windows、安卓、iOS、Mac 与软路由共用同一份订阅</p>
+  <a class="ab-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+  <button class="ab-x" type="button" aria-label="关闭公告">×</button>
+</div>
+<header class="masthead">
+<nav class="shell bar" aria-label="主导航">
+  <a class="brand" href="">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><path d="M21 18 L16 8 L27 14 Z" fill="#ffd54a"/><path d="M43 18 L48 8 L37 14 Z" fill="#ffd54a"/><path d="M18 22 C18 17 23 14 32 14 C41 14 46 17 46 22 C46 27 40 29 32 29 C24 29 18 27 18 22 Z" fill="#ffd54a"/><circle cx="26" cy="21.5" r="1.9" fill="#0b1220"/><circle cx="38" cy="21.5" r="1.9" fill="#0b1220"/><path d="M30 25.4 h4 l-2 2.2 z" fill="#0b1220"/><path d="M35.5 32 L22 44 L30 44 L25.5 57 L43 41 L34 41 L38.5 32 Z" fill="#12b8a6"/></svg>
+    <span class="nm">闪电猫<em>SPEEDCAT · 中转加速</em></span>
+  </a>
+  <div class="menu" id="siteMenu"><a href="" aria-current="page">首页</a><a href="download/">客户端下载</a><a href="pricing/">套餐与计费</a><a href="features/">线路与节点</a><a href="guide/">配置教程</a><a href="articles/">技术笔记</a><a href="status/">线路监测</a><a href="faq/">常见问题</a><a href="about/">关于</a></div>
+  <a class="buy" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+  <button class="hamb" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="siteMenu"><i></i><i></i><i></i></button>
+</nav>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="shell inner">
+    <div>
+      <p class="eyebrow">中转加速 · 2019 年起运营</p>
+      <h1>闪电猫把绕远的那段路，<span class="mark">接回直线上</span></h1>
+      <p class="intro">我们的活儿很具体：在上海电信与广州联通各放一台入口机，往香港葵涌、东京品川、新加坡大成、圣何塞四组落地铺独立中转。客户端每三分钟测一次丢包和抖动，越过阈值就换路；Windows、macOS、安卓、iOS 和 OpenWrt 用同一份订阅，换设备不必重新导配置。</p>
+      <div class="acts">
+        <a class="btn btn-solid" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取 7 天全线路体验</a>
+        <a class="btn btn-line" href="./features/">看看线路怎么铺</a>
+      </div>
+      <p class="spec"><span>客户端 v3.8.2</span><span>Windows 安装包 58.6 MB</span><span>安卓 APK 直装</span><span>单账号 6 台设备</span><span>人工客服 09:00–23:00</span></p>
+    </div>
+    <div class="board">
+      <div class="board-t">
+        <p>线路实时延迟 · 电信 / 联通 / 移动三网均值</p>
+        <span class="pulse"><i></i>LIVE</span>
+      </div>
+      <ul class="ping"><li><span class="id">HK-01</span><span class="loc">香港 · 葵涌</span><span class="line">电信 CN2 GIA</span><span class="gauge"><b style="width:10%"></b></span><span class="num" data-ms="19">19 ms</span></li><li><span class="id">HK-04</span><span class="loc">香港 · 将军澳</span><span class="line">移动 CMI</span><span class="gauge"><b style="width:14%"></b></span><span class="num" data-ms="27">27 ms</span></li><li><span class="id">JP-02</span><span class="loc">日本 · 东京</span><span class="line">JPIX 中转</span><span class="gauge"><b style="width:18%"></b></span><span class="num" data-ms="34">34 ms</span></li><li><span class="id">JP-06</span><span class="loc">日本 · 大阪</span><span class="line">IIJ 直连</span><span class="gauge"><b style="width:22%"></b></span><span class="num" data-ms="42">42 ms</span></li><li><span class="id">SG-03</span><span class="loc">新加坡 · 大成</span><span class="line">原生 IP</span><span class="gauge"><b style="width:29%"></b></span><span class="num" data-ms="55">55 ms</span></li><li><span class="id">TW-02</span><span class="loc">台湾 · 板桥</span><span class="line">HiNet</span><span class="gauge"><b style="width:25%"></b></span><span class="num" data-ms="47">47 ms</span></li></ul>
+      <div class="board-f">
+        <span>入口机每 60 分钟探测一次，取中位数</span>
+        <a href="./status/">全部 26 条 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <div class="numbers">
+    <div class="n"><b>26</b><span>在册中转线路（12 主力 + 14 备用）</span></div>
+    <div class="n"><b>4</b><span>独立入口，不共享带宽池</span></div>
+    <div class="n"><b>99.94%</b><span>近 90 天线路可用率</span></div>
+    <div class="n"><b>6</b><span>同账号在线设备上限</span></div>
+  </div>
+</div>
+
+<section class="band">
+  <div class="shell">
+    <div class="band-head">
+      <p class="kicker">为什么是这几件事</p>
+      <h2>决定体验的只有四件事，其余都算包装</h2>
+      <p>加速器这行里真正影响体感的，是链路质量、协议完整度、客户端的换路逻辑，以及出问题有没有人当班认领。下面四条是我们全部的重心。</p>
+    </div>
+    <div class="cells c4">
+      <div class="cell"><span class="idx">01</span><h3>入口分开跑</h3><p>上海电信、广州联通、香港葵涌、东京品川各一台入口机。某一条被挤爆时，另外三条不受牵连，客户端会自己切过去。</p></div>
+      <div class="cell"><span class="idx">02</span><h3>UDP 完整转发</h3><p>联机游戏、语音通话、QUIC 都跑在 UDP 上。我们做的是真正的中继而不是只转 TCP，进房间不会再卡在「正在连接」。</p></div>
+      <div class="cell"><span class="idx">03</span><h3>分流开箱就有效</h3><p>国内站点直连、海外站点走中转，装完不改任何东西也能用。要精调时订阅里的规则集可直接改，客户端支持导入自定义 YAML。</p></div>
+      <div class="cell"><span class="idx">04</span><h3>故障有人认领</h3><p>线路挂了会在监测页标红，运维组 30 分钟内给出结论并写进公告，不用「已修复请重试」这种话糊弄。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slotbar" aria-label="广告位">
+  <div class="shell row">
+    <span class="tag-ad">广告</span>
+    <a class="card" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <span><b>Clash 机场推荐 · 闪电猫同源中转</b><i>四条入口分开跑，晚高峰自动切到最空的那条，注册即送 7 天体验</i></span>
+      <span class="go">加速器下载 →</span>
+    </a>
+  </div>
+</section>
+
+<section class="band plain">
+  <div class="shell">
+    <div class="band-head">
+      <div class="split"><h2>五端客户端，一份订阅</h2><a class="btn btn-line btn-xs" href="./download/">完整版本说明</a></div>
+      <p>安装包由我们自己编译并签名，不含捆绑组件。装完后照 <a href="./guide/first-run/">首次连接</a> 三步走，一般两分钟能通。</p>
+    </div>
+    <div class="plats">
+      <div class="plat">
+        <div class="top"><div class="ic">WIN</div><div><h3>Windows 客户端</h3><div class="ver"><span>v3.8.2</span><span>58.6 MB</span><span>Win10 / 11 x64</span></div></div></div>
+        <dl><dt>系统代理</dt><dd>自动接管</dd><dt>TUN 模式</dt><dd>需管理员</dd><dt>开机自启</dt><dd>可选</dd></dl>
+        <div class="acts"><a class="btn btn-solid" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">下载 exe</a><a class="btn btn-line" href="./download/#windows">安装说明</a></div>
+      </div>
+      <div class="plat">
+        <div class="top"><div class="ic">MAC</div><div><h3>macOS 客户端</h3><div class="ver"><span>v3.8.2</span><span>44.2 MB</span><span>macOS 12+ / 通用</span></div></div></div>
+        <dl><dt>芯片</dt><dd>Intel + 苹果芯</dd><dt>系统扩展</dt><dd>需授权</dd><dt>菜单栏</dt><dd>常驻</dd></dl>
+        <div class="acts"><a class="btn btn-solid" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">下载 dmg</a><a class="btn btn-line" href="./download/#mac">签名说明</a></div>
+      </div>
+      <div class="plat">
+        <div class="top"><div class="ic">AND</div><div><h3>安卓客户端</h3><div class="ver"><span>v3.8.2</span><span>28.7 MB</span><span>Android 8.0+</span></div></div></div>
+        <dl><dt>分应用代理</dt><dd>支持</dd><dt>后台保活</dt><dd>三档可调</dd><dt>热点共享</dt><dd>支持</dd></dl>
+        <div class="acts"><a class="btn btn-solid" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">下载 APK</a><a class="btn btn-line" href="./guide/mobile/">手机配置</a></div>
+      </div>
+    </div>
+    <p class="sm dim" style="margin-top:14px">iOS 与 OpenWrt 版本放在 <a href="./download/">下载中心</a>：iOS 走 TestFlight 分发，路由器提供 ipk 与 shell 脚本两种安装方式，脚本装完会写入自启动项。</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="band-head">
+      <div class="split"><h2>三档套餐，按月买就行</h2><a class="btn btn-line btn-xs" href="./pricing/">看计费细则</a></div>
+      <p>不做终身套餐，也不做「一元试用后自动续费」。月付随时停，季付九折，年付七五折；退款规则写在服务条款第四节，不绕。</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <h3>轻量版</h3><p class="for">一个人、两三台设备，看网页与视频</p>
+        <p class="amt">¥19<em>/ 月</em></p>
+        <ul><li>每月 200 GB 流量</li><li>2 台设备同时在线</li><li>香港 / 东京 / 新加坡 三条主力线路</li><li>1080P 流媒体不卡缓冲</li><li>工单响应 12 小时内</li></ul>
+        <a class="btn btn-line" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">选这档</a>
+      </div>
+      <div class="tier hot">
+        <span class="flag">多数人买这档</span>
+        <h3>标准版</h3><p class="for">手机电脑平板一起用，偶尔打联机游戏</p>
+        <p class="amt">¥39<em>/ 月</em><i>季付 ¥105</i></p>
+        <ul><li>每月 1 TB 流量，超出降速不断网</li><li>6 台设备同时在线</li><li>全部 26 条线路，含游戏专线与原生 IP</li><li>UDP 完整转发，语音联机可用</li><li>工单响应 4 小时内</li></ul>
+        <a class="btn btn-solid" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">选这档</a>
+      </div>
+      <div class="tier">
+        <h3>团队版</h3><p class="for">小团队、工作室、多台软路由</p>
+        <p class="amt">¥119<em>/ 月</em><i>最多 6 个子账号</i></p>
+        <ul><li>每月 6 TB 共享流量池</li><li>18 台设备同时在线</li><li>独立入口，不和标准版抢带宽</li><li>可开子账号并单独看用量</li><li>专属工单通道，2 小时内响应</li></ul>
+        <a class="btn btn-line" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">选这档</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slotbar" aria-label="广告位">
+  <div class="shell row">
+    <span class="tag-ad">广告</span>
+    <a class="card" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+      <span><b>需要软路由整体方案？</b><i>OpenWrt 一行脚本装好，订阅自动更新，局域网设备全部走中转</i></span>
+      <span class="go">加速器下载 →</span>
+    </a>
+  </div>
+</section>
+
+<section class="band plain">
+  <div class="shell">
+    <div class="band-head">
+      <div class="split"><h2>技术笔记</h2><a class="btn btn-line btn-xs" href="./articles/">全部文章</a></div>
+      <p>日常排查里碰到的东西都记下来：为什么某条线路晚八点必抖、为什么换了 DNS 反而更慢、路由器上跑代理要注意什么。写完就挂着，不删。</p>
+    </div>
+    <div class="posts">
+      <article class="post-c">
+        <p class="k">线路排查</p>
+        <h3><a href="./articles/evening-packet-loss/">晚八点必抖：一次跨省家宽丢包的完整排查</a></h3>
+        <p>用户报「每天 20:10 开始卡、22:40 自己好」。我们从入口机顺着上游摸到用户的 PPPoE 会话，问题落在一条被邻居挤满的 OLT 上。</p>
+        <div class="foot"><span>2026-12-06</span><span>9 分钟读完</span></div>
+      </article>
+      <article class="post-c">
+        <p class="k">协议选型</p>
+        <h3><a href="./articles/reality-vs-hysteria2/">REALITY 与 Hysteria2 的取舍：一份实测口径</a></h3>
+        <p>两种协议在同一套入口机上跑的对照表：握手耗时、弱网重传、UDP 损耗与 CPU 占用，以及在什么情况下该把它们混着配。</p>
+        <div class="foot"><span>2026-12-01</span><span>11 分钟读完</span></div>
+      </article>
+      <article class="post-c">
+        <p class="k">客户端</p>
+        <h3><a href="./articles/clash-subscription-structure/">一份 Clash 订阅里究竟装了什么</a></h3>
+        <p>订阅不是一串看不懂的代码。proxies、proxy-groups、rules 三段各管什么，为什么顺序会影响结果，哪些字段动一下就直接连不上。</p>
+        <div class="foot"><span>2026-11-25</span><span>10 分钟读完</span></div>
+      </article>
+      <article class="post-c">
+        <p class="k">软路由</p>
+        <h3><a href="./articles/openwrt-proxy-mtu/">软路由上跑代理，MTU 与 DNS 的两个坑</a></h3>
+        <p>路由器模式下最常翻车的不是稳定性，而是 MTU 分片和 DNS 劫持。三段命令把这两个坑填上，顺手解释为什么它会导致「能打开首页、图片转圈」。</p>
+        <div class="foot"><span>2026-11-18</span><span>8 分钟读完</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="shell">
+    <div class="band-head mid"><h2>三个被问得最多的</h2></div>
+    <div style="max-width:800px;margin:0 auto">
+      <details class="fold"><summary>为什么不做「一元试用」？</summary><div class="in"><p>一元试用最后都会变成自动续费，扣款争议在我们早期工单里占了三成多。现在改成注册直接给 7 天全线路体验加 5 GB 流量，到期不扣任何钱，想续再自己买。</p></div></details>
+      <details class="fold"><summary>线路会不会越用越慢？</summary><div class="in"><p>会，前提是超卖。我们的做法是每条中转按峰值带宽的 70% 销售，剩下 30% 留作缓冲，所以标准版标 1 TB，但人多时不会断崖式掉速。监测页每小时更新，卖得太满你能直接看出来。</p></div></details>
+      <details class="fold"><summary>能不能只买一个月？</summary><div class="in"><p>可以，月付就是为试的人准备的。首月如果因为我们的线路原因连不上，按服务条款第四节全额退，不需要来回举证。</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="endcta">
+  <div class="shell">
+    <h2>先跑一周，再决定要不要付钱</h2>
+    <p>注册送 7 天全线路体验与 5 GB 流量，不绑卡、不自动续费。一周之后夜里十点还稳，再谈套餐。</p>
+    <a class="btn btn-solid" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">现在注册</a>
+    <a class="btn btn-line" href="./guide/">先看教程</a>
+  </div>
+</section>
+</main>
+<footer class="colophon">
+<div class="shell cols">
+  <div>
+    <p class="brandline">闪电猫 SPEEDCAT <em>speedcatcloud.com.cn</em></p>
+    <p>入口机放在上海电信与广州联通，出海方向从香港葵涌经中转站兜到东京品川与圣何塞。客户端每三分钟探一次丢包，超过阈值自己换路，PC、手机、平板、软路由共用一份订阅。</p>
+    <p class="meta">客服电话：400-8862-473（每日 09:00–23:00 人工）<br>客服邮箱：<a href="mailto:support@speedcatcloud.com.cn">support@speedcatcloud.com.cn</a><br>巡检时间：每日 04:00 / 15:30 两轮</p>
+  </div>
+  <div><h4>产品</h4><ul>
+    <li><a href="download/">客户端下载</a></li>
+    <li><a href="pricing/">套餐与计费</a></li>
+    <li><a href="features/">线路与节点</a></li>
+    <li><a href="status/">线路监测</a></li>
+  </ul></div>
+  <div><h4>帮助</h4><ul>
+    <li><a href="guide/">配置教程</a></li>
+    <li><a href="guide/first-run/">首次连接</a></li>
+    <li><a href="faq/">常见问题</a></li>
+    <li><a href="contact/">联系我们</a></li>
+  </ul></div>
+  <div><h4>关于</h4><ul>
+    <li><a href="about/">关于闪电猫</a></li>
+    <li><a href="articles/">技术笔记</a></li>
+    <li><a href="legal/terms/">服务条款</a></li>
+    <li><a href="legal/privacy/">隐私说明</a></li>
+  </ul></div>
+</div>
+<div class="shell base">
+  <p>© 2026 杭州闪电猫网络技术服务有限公司 · speedcatcloud.com.cn</p>
+  <p><a href="legal/terms/">服务条款</a> · <a href="legal/privacy/">隐私说明</a> · <a href="sitemap.xml">网站地图</a></p>
+</div>
+</footer>
+<button class="gotop" type="button" aria-label="回到顶部">↑</button>
+<div class="adpop" id="adPopup" role="dialog" aria-modal="false" aria-labelledby="popup-title" aria-hidden="true">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="assets/ad-popup.png" alt="Clash 机场推荐广告" decoding="async" referrerpolicy="no-referrer" data-fallback="assets/ad-popup.png" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

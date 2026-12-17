@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>手机端配置：安卓保活、iOS 描述文件与热点共享</title>
+<meta name="description" content="闪电猫 SpeedCat 手机端教程：安卓三档后台保活与国产 ROM 省电设置、iOS TestFlight 90 天续期与 VPN 描述文件授权、热点转发给平板与车机、弱网环境参数调整。">
+<meta name="keywords" content="安卓加速器,iOS 配置,后台保活,热点共享,弱网">
+<meta name="author" content="闪电猫 SpeedCat 线路运维组">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="applicable-device" content="pc,mobile">
+<meta name="theme-color" content="#0b1220">
+<link rel="canonical" href="https://speedcatcloud.com.cn/guide/mobile/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="闪电猫 SpeedCat">
+<meta property="og:title" content="手机端配置：安卓保活、iOS 描述文件与热点共享">
+<meta property="og:description" content="闪电猫 SpeedCat 手机端教程：安卓三档后台保活与国产 ROM 省电设置、iOS TestFlight 90 天续期与 VPN 描述文件授权、热点转发给平板与车机、弱网环境参数调整。">
+<meta property="og:url" content="https://speedcatcloud.com.cn/guide/mobile/">
+<meta property="og:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="手机端配置：安卓保活、iOS 描述文件与热点共享">
+<meta name="twitter:description" content="闪电猫 SpeedCat 手机端教程：安卓三档后台保活与国产 ROM 省电设置、iOS TestFlight 90 天续期与 VPN 描述文件授权、热点转发给平板与车机、弱网环境参数调整。">
+<meta name="twitter:image" content="https://speedcatcloud.com.cn/assets/og-cover.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-192.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="sitemap" type="application/xml" href="../../sitemap.xml">
+<link rel="preload" as="style" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "闪电猫 SpeedCat", "alternateName": "SpeedCat", "url": "https://speedcatcloud.com.cn/", "logo": "https://speedcatcloud.com.cn/assets/icon-512.png", "email": "support@speedcatcloud.com.cn", "telephone": "400-8862-473", "foundingDate": "2019-04", "address": {"@type": "PostalAddress", "addressLocality": "杭州市", "addressRegion": "浙江省", "addressCountry": "CN"}, "contactPoint": {"@type": "ContactPoint", "telephone": "400-8862-473", "contactType": "customer service", "areaServed": "CN", "availableLanguage": ["zh-CN"]}}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首页",
+      "item": "https://speedcatcloud.com.cn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "配置教程",
+      "item": "https://speedcatcloud.com.cn/guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "手机端配置：安卓保活、iOS 描述文件与热点共享",
+      "item": "https://speedcatcloud.com.cn/guide/mobile/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "手机端配置：安卓保活、iOS 描述文件与热点共享", "description": "闪电猫 SpeedCat 手机端教程：安卓三档后台保活与国产 ROM 省电设置、iOS TestFlight 90 天续期与 VPN 描述文件授权、热点转发给平板与车机、弱网环境参数调整。", "datePublished": "2026-10-22", "dateModified": "2026-11-26", "inLanguage": "zh-CN", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://speedcatcloud.com.cn/guide/mobile/"}, "author": {"@type": "Organization", "name": "闪电猫 客服组"}, "publisher": {"@type": "Organization", "name": "闪电猫 SpeedCat", "logo": {"@type": "ImageObject", "url": "https://speedcatcloud.com.cn/assets/icon-512.png"}}, "articleSection": "移动端", "proficiencyLevel": "Beginner"}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="alertbar" role="complementary" aria-label="站点公告">
+  <span class="tag-ad">广告</span>
+  <p>注册即送 <strong>7 天全线路体验 + 5 GB 流量</strong>，Windows、安卓、iOS、Mac 与软路由共用同一份订阅</p>
+  <a class="ab-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+  <button class="ab-x" type="button" aria-label="关闭公告">×</button>
+</div>
+<header class="masthead">
+<nav class="shell bar" aria-label="主导航">
+  <a class="brand" href="../../">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0b1220"/><path d="M21 18 L16 8 L27 14 Z" fill="#ffd54a"/><path d="M43 18 L48 8 L37 14 Z" fill="#ffd54a"/><path d="M18 22 C18 17 23 14 32 14 C41 14 46 17 46 22 C46 27 40 29 32 29 C24 29 18 27 18 22 Z" fill="#ffd54a"/><circle cx="26" cy="21.5" r="1.9" fill="#0b1220"/><circle cx="38" cy="21.5" r="1.9" fill="#0b1220"/><path d="M30 25.4 h4 l-2 2.2 z" fill="#0b1220"/><path d="M35.5 32 L22 44 L30 44 L25.5 57 L43 41 L34 41 L38.5 32 Z" fill="#12b8a6"/></svg>
+    <span class="nm">闪电猫<em>SPEEDCAT · 中转加速</em></span>
+  </a>
+  <div class="menu" id="siteMenu"><a href="../../">首页</a><a href="../../download/">客户端下载</a><a href="../../pricing/">套餐与计费</a><a href="../../features/">线路与节点</a><a href="../../guide/" aria-current="page">配置教程</a><a href="../../articles/">技术笔记</a><a href="../../status/">线路监测</a><a href="../../faq/">常见问题</a><a href="../../about/">关于</a></div>
+  <a class="buy" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">免费试用</a>
+  <button class="hamb" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="siteMenu"><i></i><i></i><i></i></button>
+</nav>
+</header>
+<main id="main"><div class="shell">
+<nav class="trail" aria-label="面包屑" style="padding-top:14px"><a href="../../">首页</a><em>/</em><a href="../">配置教程</a><em>/</em><span>手机端配置：安卓保活、iOS 描述文件与热点共享</span></nav>
+<div class="article-grid">
+<article class="article">
+  <h1>手机端配置：安卓保活、iOS 描述文件与热点共享</h1>
+  <div class="meta"><span>2026-10-22</span><span>更新于 2026-11-26</span><span>约 7 分钟读完</span><span>客服组整理</span></div>
+  <div class="article-body">
+  <p class="intro" style="color:var(--text-2);font-size:16.6px">手机端八成的「用着用着就断了」，根源都在系统省电策略，不在线路。这篇按平台拆开讲怎么按住它。</p>
+  
+<h2 id="android">安卓：先把省电策略按住</h2>
+<p>安卓端装完之后，第一件要做的不是点连接，而是进系统设置把应用的后台限制放掉。国内几家 ROM 的默认策略会在熄屏后 5–15 分钟冻结 VPN 服务，表现是「手机放口袋里一小时，拿出来发现断线了，日志里也没有错误」。</p>
+<ol>
+  <li>设置 → 应用管理 → 省电策略 → 选择「无限制」或「允许后台活动」；</li>
+  <li>开发者选项里如果开了「不保留活动」，关掉它；</li>
+  <li>部分机型需要单独在「自启动」里放行，尤其是 MIUI 与 ColorOS。</li>
+</ol>
+<p>客户端内部还有三档保活：<b>标准</b>（默认，省电）、<b>积极</b>（每 30 秒心跳，锁屏不断）、<b>常驻</b>（前台通知常显，几乎不会被杀）。选哪档看你的容忍度，常驻档会多耗约 4% 电量。</p>
+
+<h2 id="ios">iOS：TestFlight 与描述文件</h2>
+<p>iOS 版本通过 TestFlight 分发，每个构建 90 天过期，过期当天打开会提示「无法连接测试服务器」，点通知邮件里的续期链接更新即可。安装后第一次连接会弹两个系统框：一个是「添加 VPN 配置」，一个是「允许通知」，两个都要点允许，前者是必须的。</p>
+<p>iOS 的后台机制决定了 VPN 扩展无法长期驻留：锁屏超过一段时间、或者系统内存紧张时，扩展会被回收。客户端的处理是回到前台立刻重连，一般 1–2 秒恢复到原线路，不需要手动点。这一点与安卓不同，别把 iOS 当成「后台掉线」来报故障。</p>
+<div class="quote"><p>iOS 上还有一个容易被忽略的坑：如果你装了多个需要 VPN 描述文件的应用，系统同一时间只能有一个处于活动状态。切换时前一个会被系统关闭，回到它的时候需要重新连接。</p></div>
+
+<h2 id="hotspot">把手机当热点，让平板也走中转</h2>
+<p>安卓端打开「热点转发」后，手机自己连着中转，热点出来的流量也会一起走。适合车机、平板、Switch 这类不方便单独装客户端的设备。注意三点：</p>
+<ul>
+  <li>热点转发会让整机耗电上升约 15%，长时间用建议插电；</li>
+  <li>iOS 不支持热点转发，需要 iPad 自己装客户端；</li>
+  <li>如果热点出来的设备打不开网页，检查手机是否开启了「高速热点」模式，部分厂商会用它绕过 VPN 绑定。</li>
+</ul>
+
+<h2 id="narrowband">弱网环境下的参数调整</h2>
+<p>在高铁、地铁、电梯里，连接会反复断又重连。可以把「重连间隔」从默认 3 秒调到 8–10 秒，减少握手次数；同时把协议强制到 Hysteria2，它在丢包 20% 的情况下仍能维持可用吞吐，而 TCP 系协议在这个丢包率下会直接卡死。</p>
+
+  <div class="chips"><span>#移动端</span><span>#闪电猫</span><span>#配置</span></div>
+  <div class="prevnext"><a href="../">← 回到教程目录</a><a href="../router/">软路由部署 →</a></div>
+  </div>
+</article>
+<div class="rail">
+<aside class="rail-ad" aria-label="广告位">
+  <span class="tag-ad">广告</span>
+  <h3>同类服务横向对照</h3>
+  <p>把四家主流中转服务按入口数、UDP 支持、客户端数量、退款窗口摆在一张表里，自己判断。</p>
+  <ul>
+    <li><span>独立入口</span><b>4 个</b></li>
+    <li><span>中转线路</span><b>26 条</b></li>
+    <li><span>UDP 完整转发</span><b>支持</b></li>
+    <li><span>注册体验</span><b>7 天</b></li>
+  </ul>
+  <a class="go-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">加速器下载</a>
+</aside>
+<aside class="rail-box"><h3>站内相关</h3><ul>
+<li><a href="../../guide/router/">软路由部署</a></li>
+<li><a href="../../guide/advanced/">精调分流规则</a></li>
+<li><a href="../../download/">客户端下载</a></li>
+<li><a href="../../faq/">常见问题</a></li>
+</ul></aside>
+</div>
+</div></div>
+<section class="endcta"><div class="shell">
+<h2>卡在某一步？</h2>
+<p>客服 09:00–23:00 在线，工单 7×24 接收。截图里带上客户端版本号和错误码，我们回得更快。</p>
+<a class="btn btn-solid" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">领取体验</a>
+<a class="btn btn-line" href="../../contact/">联系我们</a>
+</div></section>
+</main>
+<footer class="colophon">
+<div class="shell cols">
+  <div>
+    <p class="brandline">闪电猫 SPEEDCAT <em>speedcatcloud.com.cn</em></p>
+    <p>入口机放在上海电信与广州联通，出海方向从香港葵涌经中转站兜到东京品川与圣何塞。客户端每三分钟探一次丢包，超过阈值自己换路，PC、手机、平板、软路由共用一份订阅。</p>
+    <p class="meta">客服电话：400-8862-473（每日 09:00–23:00 人工）<br>客服邮箱：<a href="mailto:support@speedcatcloud.com.cn">support@speedcatcloud.com.cn</a><br>巡检时间：每日 04:00 / 15:30 两轮</p>
+  </div>
+  <div><h4>产品</h4><ul>
+    <li><a href="../../download/">客户端下载</a></li>
+    <li><a href="../../pricing/">套餐与计费</a></li>
+    <li><a href="../../features/">线路与节点</a></li>
+    <li><a href="../../status/">线路监测</a></li>
+  </ul></div>
+  <div><h4>帮助</h4><ul>
+    <li><a href="../../guide/">配置教程</a></li>
+    <li><a href="../../guide/first-run/">首次连接</a></li>
+    <li><a href="../../faq/">常见问题</a></li>
+    <li><a href="../../contact/">联系我们</a></li>
+  </ul></div>
+  <div><h4>关于</h4><ul>
+    <li><a href="../../about/">关于闪电猫</a></li>
+    <li><a href="../../articles/">技术笔记</a></li>
+    <li><a href="../../legal/terms/">服务条款</a></li>
+    <li><a href="../../legal/privacy/">隐私说明</a></li>
+  </ul></div>
+</div>
+<div class="shell base">
+  <p>© 2026 杭州闪电猫网络技术服务有限公司 · speedcatcloud.com.cn</p>
+  <p><a href="../../legal/terms/">服务条款</a> · <a href="../../legal/privacy/">隐私说明</a> · <a href="../../sitemap.xml">网站地图</a></p>
+</div>
+</footer>
+<button class="gotop" type="button" aria-label="回到顶部">↑</button>
+<div class="adpop" id="adPopup" role="dialog" aria-modal="false" aria-labelledby="popup-title" aria-hidden="true">
+  <div class="popup-content" role="document">
+    <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+    <span class="popup-ad-label">广告</span>
+    <div class="popup-stack">
+      <a class="popup-link" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer">
+        <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+        <img width="1200" height="300" class="popup-image" src="../../assets/ad-popup.png" alt="Clash 机场推荐广告" decoding="async" referrerpolicy="no-referrer" data-fallback="../../assets/ad-popup.png" fetchpriority="high">
+      </a>
+      <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66.76/register?aff=DjVQGjJK" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+    </div>
+  </div>
+</div>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
